@@ -1,0 +1,81 @@
+In the home screen, add a saved recipe button, so users can see with check. -- done
+
+Tap on a saved recipe → open full recipe screen again. -- done
+
+Add remove/unsave functionality. -- done
+
+Add Async storage for app refresh data will be there -- done
+
+Home Screen section
+
+Add a text input field (user can add items) with an add button. -- done
+
+Below that, add items will show (with a remove mark). -- done
+
+At the bottom, we will show the Generate Recipe button. -- done
+
+Add an explore icon on top beside the fav icon. -- done
+
+Create an explore screen. -- done
+
+When the user taps on that icon redirects to the Explore recipe. -- done
+
+In the home, the text input, the Generate button, and the Icons we will come -- done
+
+Integrate the OpenAI.
+
+When the user taps on the generate button, we need to call api, with input data. -- done
+
+Store that response and send it to the recipe screen on onPress. -- done
+
+Show that data in the recipe screen. -- done
+
+Add loader ( Ui Modern 25 enhancement) -- done
+
+Things need to handle UI enhancement in the recipe and save recipe screen ( Ui Modern 25 enhancement)
+  ||
+    -> New flow Home (input) --> choose recipe screen ( based on input, categories will come with healthy and keto ) --> recipe screen ( input + selected category response needs to be handled with item image ) -- done
+
+    -> Fix expo warning error ( Error generating categories: [TypeError: Cannot read property 'join' of undefined], wrong function calling in home screen ) -- done
+ 
+    -> We need to add middleware for getting the recipe title. ( based on category ) -- done
+
+    -> Need one new screen for the choose categories ( hear when a user selects a category, at that time need animation). -- done
+
+    -> need to handle the image of that recipe. -- done ( but needs improvement)
+
+    -> and in the recipe of ingredients and steps. -- done ( but needs improvement)
+
+    -> recipe screen onPress function issue is there
+ 	-> ingredients are coming, but after selecting all the ingredients, the steps are not coming -- done
+
+ 	-> save recipe button needs to come after all the steps are completed -- done
+
+   Things need to be fixed ASAP (Save recipe flow)
+    ||
+     -> When the user taps on Save Recipe and returns to the Recipe List screen, the API call happens again. It shouldn’t happen — we need to show the persisted data instead. -- done
+
+     -> When the user taps Save Recipe, it shouldn’t navigate to the save recipe screen. Instead, show a toast animation confirming the recipe is saved, display a heart icon with a save animation, and allow the user to tap it again to-	-remove the recipe from the saved list. --done
+Now working on enhancement →
+
+Things need to be implemented ASAP
+   ||
+     -> Fix: The response needs to be in Indian-English only, now coming in different languages -- done
+
+     -> Implement Dark Mode ( color needs to be handled for both light and dark mode) -- done
+
+     -> Implement voice and image search functionality
+
+     -> Add splash and walkthrough screen ( need improvement for the walkthrough title styles, which need animation ) -- done
+
+     -> Build the PREVIEW App -- done
+
+Next enhancement and implementation
+   ||
+    -> Add Image and voice search
+
+    -> We need to handle the UI with good animation (and later throughout the entire app).
+
+    -> GSAP animation and Three.js Implementation
+
+    -> Need to handle automation for testing
