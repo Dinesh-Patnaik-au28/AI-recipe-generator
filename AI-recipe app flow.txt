@@ -72,7 +72,13 @@ Things need to be implemented ASAP
 
 Next enhancement and implementation
    ||
-    -> Add Image and voice search
+    -> Set-up project with GitHub -- done
+
+    -> Upgrade Expo 53 to 54 -- done
+
+    -> Add Image and voice search -- stated
+
+    -> Implement deep linking ( flow: when the user adds ingredients and searches for recipe, we will check and store those ingredients, then we will verify with the response ingredients, and if that is not there, then we will add button like get it... and then we will do deep linking mapping search so user can order it ln like blinkit or zepto)
 
     -> We need to handle the UI with good animation (and later throughout the entire app).
 

@@ -1,0 +1,3 @@
+Let’s continue the AI Recipe Generator app (Expo 54).
+Image search and voice search are already completed and working.
+We were about to move to the next steps

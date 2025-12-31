@@ -1,9 +1,10 @@
 // src/screens/RecipeScreen.tsx
 import { AntDesign } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
+  Alert,
   Dimensions,
   LayoutChangeEvent,
   StyleSheet,
@@ -28,6 +29,9 @@ import { getRecipeImage } from "../services/fetchRecipeImage";
 import { generateRecipe } from "../services/generateRecipe";
 import { parseRecipe } from "../services/RawRecipe";
 import { useSavedRecipesStore } from "../store/useSavedRecipesStore";
+import { findMissingIngredients } from "../services/ingredientDiff";
+import { openGrocery } from "../services/openGrocery";
+import { GroceryApps } from "../services/groceryLinks";
 
 const { width } = Dimensions.get("window");
 const HERO_HEIGHT = 300;
@@ -205,6 +209,43 @@ export default function RecipeScreen({ route }: any) {
   };
   const { colors } = useTheme();
 
+  const missingIngredients = useMemo(
+    () =>
+      findMissingIngredients(ingredients ?? [], recipeData?.ingredients ?? []),
+    [ingredients, recipeData?.ingredients]
+  );
+
+  const openGrocerySelector = (ingredient: string) => {
+    Alert.alert("Order from", `Get ${ingredient} from`, [
+      {
+        text: "Blinkit",
+        onPress: () =>
+          openGrocery(
+            GroceryApps.blinkit.app(),
+            GroceryApps.blinkit.web(ingredient),
+            true
+          ),
+      },
+      {
+        text: "Zepto",
+        onPress: () =>
+          openGrocery(
+            GroceryApps.zepto.app(ingredient),
+            GroceryApps.zepto.web(ingredient)
+          ),
+      },
+      {
+        text: "Instamart",
+        onPress: () =>
+          openGrocery(
+            GroceryApps.instamart.app(ingredient),
+            GroceryApps.instamart.web(ingredient)
+          ),
+      },
+      { text: "Cancel", style: "cancel" },
+    ]);
+  };
+
   if (loading || !recipeData) {
     return (
       <View style={[styles.loaderWrap, { backgroundColor: colors.background }]}>
@@ -281,6 +322,8 @@ export default function RecipeScreen({ route }: any) {
                 label={ing}
                 index={i}
                 onToggle={handleToggleIngredient}
+                missingIngredients={missingIngredients}
+                onGetIt={() => openGrocerySelector(ing)}
               />
             ))}
           </View>
@@ -357,7 +400,7 @@ export default function RecipeScreen({ route }: any) {
           onPress={handleSave}
         >
           <AntDesign
-            name={isSavedLocal ? "heart" : "hearto"}
+            name={isSavedLocal ? "heart" : "heart"}
             size={18}
             color="#fff"
           />

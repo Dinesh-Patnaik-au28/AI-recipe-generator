@@ -1,12 +1,11 @@
 import "dotenv/config";
 
-export default {
-  expo: {
-    name: "AI-recipe-generator",
-    slug: "AI-recipe-generator",
-    version: "1.0.0",
+export default ({ config }) => {
+  return {
+    ...config, // This pulls everything from your app.json
     extra: {
-      openaiApiKey: process.env.OPENAI_API_KEY, // This pulls from .env
+      ...config.extra,
+      openaiApiKey: process.env.OPENAI_API_KEY, // This adds your secret
     },
-  },
+  };
 };

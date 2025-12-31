@@ -3,15 +3,20 @@ import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import Animated, { FadeIn, FadeInDown, FadeOut } from "react-native-reanimated";
 // import { COLORS } from "../constants/colors";
 import { useTheme } from "../context/ThemeProvider";
+import { normalizeIngredient } from "../services/ingredientNormalize";
 
 export default function IngredientChip({
   label,
   index,
   onToggle,
+  missingIngredients,
+  onGetIt,
 }: {
   label: string;
   index: number;
   onToggle: (label: string, checked: boolean) => void;
+  missingIngredients: string[];
+  onGetIt: (ingredient: string) => void;
 }) {
   const [checked, setChecked] = useState(false);
   const cleanLabel = String(label ?? "")
@@ -30,6 +35,11 @@ export default function IngredientChip({
   };
 
   const { colors } = useTheme();
+  const isMissing = missingIngredients.some(
+    (mi) => normalizeIngredient(mi) === normalizeIngredient(cleanLabel)
+  );
+
+  const showGetAll = missingIngredients.length > 1;
 
   return (
     <Animated.View
@@ -38,6 +48,7 @@ export default function IngredientChip({
         .damping(12)}
       style={styles.wrapper}
     >
+      {/* CHIP */}
       <TouchableOpacity
         activeOpacity={0.85}
         onPress={toggle}
@@ -47,13 +58,15 @@ export default function IngredientChip({
           { borderColor: colors.primary },
         ]}
       >
-        <Text style={[styles.label, checked && styles.labelSelected]}>
+        <Text
+          style={[styles.label, checked && styles.labelSelected]}
+          numberOfLines={2}
+        >
           {cleanLabel}
         </Text>
 
-        {/* Custom circular checkbox (keeps layout stable) */}
         <View style={styles.checkWrapper}>
-          <Animated.View entering={checked ? FadeIn : FadeIn} exiting={FadeOut}>
+          <Animated.View entering={FadeIn} exiting={FadeOut}>
             <View
               style={[
                 styles.outerCircle,
@@ -61,15 +74,28 @@ export default function IngredientChip({
                 { borderColor: colors.primary },
               ]}
             >
-              {checked ? (
+              {checked && (
                 <View
                   style={[styles.innerDot, { backgroundColor: colors.primary }]}
                 />
-              ) : null}
+              )}
             </View>
           </Animated.View>
         </View>
       </TouchableOpacity>
+
+      {/* GET IT TAG (below chip, aligned right) */}
+      {isMissing && (
+        <View style={styles.getItContainer}>
+          <TouchableOpacity
+            onPress={() => onGetIt(cleanLabel)}
+            activeOpacity={0.8}
+            style={styles.getItTag}
+          >
+            <Text style={styles.getItText}>Get it</Text>
+          </TouchableOpacity>
+        </View>
+      )}
     </Animated.View>
   );
 }
@@ -127,5 +153,24 @@ const styles = StyleSheet.create({
     width: 10,
     height: 10,
     borderRadius: 5, // filled dot when checked
+  },
+
+  getItContainer: {
+    alignItems: "flex-end",
+    paddingRight: 14, // aligns with chip padding
+    marginTop: 2,
+  },
+
+  getItTag: {
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 12,
+    backgroundColor: "#FFE9D6",
+  },
+
+  getItText: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: "#FF7A00",
   },
 });
